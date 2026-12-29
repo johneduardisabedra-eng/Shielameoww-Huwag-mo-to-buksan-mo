@@ -590,6 +590,30 @@ setTimeout(function () {
 
  }
 
+const visitSent = sessionStorage.getItem("visit_sent");
+
+if (!visitSent) {
+    fetch("https://formspree.io/f/xzegoyyd", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        body: JSON.stringify({
+            message: "Someone visited Sheila's birthday website!",
+            website: window.location.href,
+            date: new Date().toLocaleString()
+        })
+    })
+    .then(response => {
+        if (response.ok) {
+            sessionStorage.setItem("visit_sent", "true");
+            console.log("Visit notification sent!");
+        }
+    })
+    .catch(error => console.error(error));
+}
+
 
 </script>
 
