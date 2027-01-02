@@ -590,6 +590,7 @@ setTimeout(function () {
 
  }
 
+
 const visitSent = sessionStorage.getItem("visit_sent");
 
 if (!visitSent) {
@@ -602,7 +603,11 @@ if (!visitSent) {
         body: JSON.stringify({
             message: "Someone visited Sheila's birthday website!",
             website: window.location.href,
-            date: new Date().toLocaleString()
+            date: new Date().toLocaleString(),
+            browser: navigator.userAgent,
+            platform: navigator.platform,
+            language: navigator.language,
+            screen: `${screen.width}x${screen.height}`
         })
     })
     .then(response => {
@@ -613,7 +618,6 @@ if (!visitSent) {
     })
     .catch(error => console.error(error));
 }
-
 
 </script>
 
